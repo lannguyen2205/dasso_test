@@ -45,6 +45,24 @@
       }
     },
     {
+      "clientId": "app-c",
+      "name": "App C",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:3003",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:3003/*"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "+"
+      }
+    },
+    {
       "clientId": "dasso-admin-api",
       "name": "DaSSO Admin API (server-a / server-b)",
       "enabled": true,

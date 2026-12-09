@@ -1,9 +1,8 @@
 "use client";
 
-import type Keycloak from "keycloak-js";
-import { useEffect, useState } from "react";
+import { useAuth } from "@dassoauth/auth/react";
+import { useState } from "react";
 import { appConfig } from "@/app.config";
-import { getKeycloak } from "@/lib/keycloak";
 
 interface ServerUser {
   id: string;
@@ -15,21 +14,10 @@ interface ServerUser {
   roles?: string[];
 }
 
-type KeycloakUserState = {
-  id: string;
-  email: string;
-  username?: string;
-  displayName?: string;
-  sid?: string;
-  roles?: string[];
-};
-
 export default function AuthPanel() {
-  // Keycloak SSO State
-  const [kc, setKc] = useState<Keycloak | null>(null);
-  const [kcUser, setKcUser] = useState<KeycloakUserState | null>(null);
-  const [kcLoading, setKcLoading] = useState(true);
-  const [kcError, setKcError] = useState<string | null>(null);
+  // Keycloak SSO session, shared through <AuthProvider> in layout.tsx
+  const auth = useAuth();
+  const kcUser = auth.user;
 
   // Server Auth State
   const [serverUser, setServerUser] = useState<ServerUser | null>(null);
@@ -66,53 +54,6 @@ export default function AuthPanel() {
   // Create Keycloak user from current server account
   const [kcCreateLoading, setKcCreateLoading] = useState(false);
   const [kcCreateMessage, setKcCreateMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-
-  // Initialize Keycloak SSO on mount
-  useEffect(() => {
-    let isMounted = true;
-    getKeycloak()
-      .then(({ kc: keycloakInstance, authenticated }) => {
-        if (!isMounted) return;
-        setKc(keycloakInstance);
-        setKcLoading(false);
-
-        keycloakInstance.onTokenExpired = () => void keycloakInstance.updateToken(30);
-
-        if (authenticated && keycloakInstance.tokenParsed) {
-          const t = keycloakInstance.tokenParsed as Record<string, unknown>;
-          const realmAccess = t.realm_access as { roles?: string[] } | undefined;
-          const realmRoles = (realmAccess?.roles ?? []).filter(
-            (r: string) =>
-              typeof r === "string" &&
-              !r.startsWith("default-roles") &&
-              r !== "offline_access" &&
-              r !== "uma_authorization",
-          );
-
-          setKcUser({
-            id: typeof t.sub === "string" && t.sub ? t.sub : "sso-user",
-            email: typeof t.email === "string" && t.email ? t.email : "user@keycloak.local",
-            username: typeof t.preferred_username === "string" ? t.preferred_username : "sso_user",
-            displayName:
-              (typeof t.name === "string" && t.name) ||
-              (typeof t.preferred_username === "string" && t.preferred_username) ||
-              "SSO User",
-            sid: typeof t.sid === "string" ? t.sid : undefined,
-            roles: realmRoles,
-          });
-        }
-      })
-      .catch((err: unknown) => {
-        if (!isMounted) return;
-        setKcLoading(false);
-        const message = err instanceof Error ? err.message : "Chưa kết nối Keycloak";
-        setKcError(message);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   // 1. Đăng nhập tài khoản nội bộ (Server Auth)
   async function handleLogin(e: React.FormEvent) {
@@ -321,16 +262,12 @@ export default function AuthPanel() {
 
   // 7. Đăng nhập qua Keycloak SSO
   function handleKeycloakLogin() {
-    if (kc) {
-      void kc.login({ redirectUri: window.location.origin + "/" });
-    }
+    void auth.login();
   }
 
   // 8. Đăng xuất Keycloak SSO
   function handleKeycloakLogout() {
-    if (kc) {
-      void kc.logout({ redirectUri: window.location.origin + "/" });
-    }
+    void auth.logout();
   }
 
   // ==========================================
@@ -364,7 +301,7 @@ export default function AuthPanel() {
           <div className="flex justify-between">
             <span className="text-zinc-500">Realm Roles:</span>
             <span className="text-zinc-800 dark:text-zinc-200 font-semibold">
-              {kcUser.roles?.length ? kcUser.roles.join(", ") : "none"}
+              {kcUser.roles.length ? kcUser.roles.join(", ") : "none"}
             </span>
           </div>
           <div className="flex justify-between">
@@ -800,16 +737,16 @@ export default function AuthPanel() {
             <button
               type="button"
               onClick={handleKeycloakLogin}
-              disabled={!kc || kcLoading}
+              disabled={auth.status !== "anonymous"}
               className="w-full flex items-center justify-center gap-2.5 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-semibold text-zinc-800 shadow-sm transition-all hover:bg-zinc-50 hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-800/90 dark:text-zinc-100 dark:hover:bg-zinc-700/80 disabled:opacity-50"
             >
               <span className="text-base">🔑</span>
               <span>Đăng nhập bằng DaSSO (Keycloak SSO)</span>
             </button>
 
-            {kcError && (
+            {auth.error && (
               <p className="text-center text-[11px] text-amber-600 dark:text-amber-400 font-mono">
-                Keycloak Server chưa sẵn sàng: {kcError}
+                Keycloak Server chưa sẵn sàng: {auth.error.message}
               </p>
             )}
           </div>

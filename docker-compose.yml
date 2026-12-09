@@ -30,7 +30,8 @@ services:
       - "4000:4000"
     restart: unless-stopped
 
-  # Two Next.js apps for testing Keycloak SSO: App A :3001, App B :3002 (see README.md)
+  # Mock apps for testing Keycloak SSO through the shared @dassoauth/auth package:
+  # App A :3001 and App B :3002 (Next.js), App C :3003 (React + Vite). See README.md.
   web-a:
     build:
       context: ./web-a
@@ -47,7 +48,7 @@ services:
     environment:
       NEXT_PUBLIC_KEYCLOAK_URL: http://localhost:8080
       NEXT_PUBLIC_KEYCLOAK_REALM: dasso
-      NEXT_PUBLIC_SERVER_URL: http://localhost:4000
+      NEXT_PUBLIC_SERVER_URL: http://localhost:4001
     restart: unless-stopped
 
   web-b:
@@ -60,7 +61,21 @@ services:
     environment:
       NEXT_PUBLIC_KEYCLOAK_URL: http://localhost:8080
       NEXT_PUBLIC_KEYCLOAK_REALM: dasso
-      NEXT_PUBLIC_SERVER_URL: http://localhost:4000
+      NEXT_PUBLIC_SERVER_URL: http://localhost:4002
+    restart: unless-stopped
+
+  web-c:
+    build:
+      context: ./web-c
+      dockerfile_inline: *web_dockerfile
+    container_name: dasso-web-c
+    # Vite only listens on localhost by default; --host makes it reachable from outside the container
+    command: ["npm", "run", "dev", "--", "--host"]
+    ports:
+      - "3003:3003"
+    environment:
+      VITE_KEYCLOAK_URL: http://localhost:8080
+      VITE_KEYCLOAK_REALM: dasso
     restart: unless-stopped
 
   # Optional local PostgreSQL if testing without Supabase

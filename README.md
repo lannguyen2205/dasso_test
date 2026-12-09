@@ -14,6 +14,8 @@ Tài liệu hướng dẫn thiết lập và triển khai tự động độc l�
 | **`server-b/`** | NestJS Backend App B (port 4002) | **Railway** | Authentication API độc lập (Email OTP, Supabase schema `server_b`, JWT). |
 | **`web-a/`** | Next.js App Router (Tailwind) — port 3001 | **Vercel** (`dasso-test`) | App A: giao diện đăng nhập kép (Server Email OTP + Keycloak SSO client `app-a`). |
 | **`web-b/`** | Next.js App Router (Tailwind) — port 3002 | **Vercel** (`dasso-test-b`) | App B: giao diện đăng nhập kép (Server Email OTP + Keycloak SSO client `app-b`). |
+| **`web-c/`** | React 19 + Vite — port 3003 | Chỉ chạy local | App C: mock SPA để test package trên stack Vite (Keycloak SSO client `app-c`). |
+| **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`. Xem [packages/auth/README.md](packages/auth/README.md). |
 
 ---
 
