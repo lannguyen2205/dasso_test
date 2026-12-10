@@ -1,0 +1,50 @@
+server:
+  port: ${PORT:4003}
+
+spring:
+  application:
+    name: risk-tracker-server
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/risk_tracker}
+    username: ${DATABASE_USERNAME:risk_tracker}
+    password: ${DATABASE_PASSWORD:risk_tracker}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # the schema is owned by Flyway (src/main/resources/db/migration)
+
+app:
+  # Origin of the web app: allowed by CORS, and where Keycloak sends the user back to
+  # after the set-password email link.
+  client-origin: ${CLIENT_ORIGIN:http://localhost:3005}
+
+  auth:
+    # This mock has no mail server: the OTP is written to the log and returned in the
+    # API response so the web app can show it. Turn off anywhere that is not a local test.
+    expose-otp: ${MOCK_OTP_IN_RESPONSE:true}
+    otp-ttl: 5m
+    max-otp-attempts: 5
+    # Seeds testuser@example.com / Test@123, the same email as the Keycloak test user.
+    seed-test-user: ${SEED_TEST_USER:true}
+
+  # Tokens this server issues for local (email + password) accounts
+  jwt:
+    issuer: risk-tracker-server
+    secret: ${JWT_SECRET:risk-tracker-local-dev-secret-change-me-0123456789}
+    ttl: 1h
+
+  keycloak:
+    # Must equal the "iss" claim of the access tokens, i.e. the Keycloak URL the browser uses.
+    issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/dasso}
+    # Where this server downloads Keycloak's signing keys. Differs from the issuer only
+    # when the server reaches Keycloak under another hostname (e.g. inside Docker).
+    jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:${app.keycloak.issuer-uri}/protocol/openid-connect/certs}
+    # Only tokens issued to this client ("azp" claim) are accepted.
+    client-id: ${KEYCLOAK_CLIENT_ID:risk-tracker}
+    # Service account used to create Keycloak users (POST /api/v1/auth/keycloak-account)
+    admin:
+      url: ${KEYCLOAK_ADMIN_URL:http://localhost:8080}
+      realm: ${KEYCLOAK_REALM:dasso}
+      client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:dasso-admin-api}
+      client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:}
+      set-password-link-lifespan: 12h
