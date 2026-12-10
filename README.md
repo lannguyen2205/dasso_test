@@ -17,6 +17,8 @@ Tài liệu hướng dẫn thiết lập và triển khai tự động độc l�
 | **`web-c/`** | React 19 + Vite — port 3003 | Chỉ chạy local | App C: mock SPA để test package trên stack Vite (Keycloak SSO client `app-c`). |
 | **`ricotdin/`** | React 19 + Vite (port 3004) + FastAPI (port 4004) | Chỉ chạy local | Mock app FE + BE để chuẩn bị package DaSSO cho backend Python (Keycloak SSO client `app-ricotdin`). Xem [ricotdin/README.md](ricotdin/README.md). |
 | **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`. Xem [packages/auth/README.md](packages/auth/README.md). |
+| **`risk-tracker/`** | Java 21 (Spring Boot) + PostgreSQL 16 + React 19/TypeScript (Vite) — port 4003 / 3005 | Chỉ chạy local | Mock app trên stack Java: tài khoản nội bộ (Email OTP) + Keycloak SSO client `risk-tracker`, backend xác thực token Keycloak. Xem [risk-tracker/README.md](risk-tracker/README.md). |
+| **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`, `risk-tracker/web`. Xem [packages/auth/README.md](packages/auth/README.md). |
 
 ---
 

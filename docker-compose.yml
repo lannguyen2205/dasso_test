@@ -14,6 +14,13 @@ services:
       KC_PROXY_HEADERS: "xforwarded"
       KC_HTTP_ENABLED: "true"
       KC_HOSTNAME_STRICT: "false"
+      # The URL browsers use to reach Keycloak. Everything Keycloak hands to a user (token
+      # issuer, links in emails, redirects) is built from it. Without it Keycloak copies the
+      # host of the incoming request, so a backend calling http://keycloak:8080 from inside
+      # the compose network made Keycloak email links to http://keycloak:8080.
+      KC_HOSTNAME: ${KC_HOSTNAME:-http://localhost:8080}
+      # Still answer server-to-server calls (token, JWKS, Admin API) on the internal hostname.
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     ports:
       - "8080:8080"
     restart: unless-stopped
@@ -111,6 +118,66 @@ services:
       VITE_SERVER_URL: http://localhost:4004
     restart: unless-stopped
 
+  # Risk Tracker mock app: Java 21 (Spring Boot) :4003 + PostgreSQL 16 :5433 + React 19 :3005.
+  # Local accounts and Keycloak SSO (client "risk-tracker"). See risk-tracker/README.md.
+  # Run: docker compose up -d --build risk-tracker-web risk-tracker-server
+  risk-tracker-db:
+    image: postgres:16-alpine
+    container_name: risk-tracker-db
+    environment:
+      POSTGRES_DB: risk_tracker
+      POSTGRES_USER: risk_tracker
+      POSTGRES_PASSWORD: risk_tracker
+    volumes:
+      - risk_tracker_db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U risk_tracker -d risk_tracker"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  risk-tracker-server:
+    build:
+      context: ./risk-tracker/server
+      dockerfile: Dockerfile
+    container_name: risk-tracker-server
+    depends_on:
+      risk-tracker-db:
+        condition: service_healthy
+    environment:
+      PORT: 4003
+      DATABASE_URL: jdbc:postgresql://risk-tracker-db:5432/risk_tracker
+      DATABASE_USERNAME: risk_tracker
+      DATABASE_PASSWORD: risk_tracker
+      CLIENT_ORIGIN: http://localhost:3005
+      # "iss" of the tokens = the Keycloak URL the browser uses; the server itself reaches
+      # Keycloak through the compose network.
+      KEYCLOAK_ISSUER_URI: http://localhost:8080/realms/dasso
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/dasso/protocol/openid-connect/certs
+      KEYCLOAK_ADMIN_URL: http://keycloak:8080
+      # Secret of client "dasso-admin-api"; the default is the one in keycloak/realm-dasso.json
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+    ports:
+      - "4003:4003"
+    restart: unless-stopped
+
+  risk-tracker-web:
+    build:
+      context: ./risk-tracker/web
+      dockerfile_inline: *web_dockerfile
+    container_name: risk-tracker-web
+    command: ["npm", "run", "dev", "--", "--host"]
+    ports:
+      - "3005:3005"
+    environment:
+      VITE_KEYCLOAK_URL: http://localhost:8080
+      VITE_KEYCLOAK_REALM: dasso
+      VITE_SERVER_URL: http://localhost:4003
+    restart: unless-stopped
+
   # Optional local PostgreSQL if testing without Supabase
   # Run: docker compose --profile local-db up -d
   postgres:
@@ -130,3 +197,4 @@ services:
 
 volumes:
   postgres_data:
+  risk_tracker_db_data:
