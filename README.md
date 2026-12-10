@@ -15,6 +15,7 @@ Tài liệu hướng dẫn thiết lập và triển khai tự động độc l�
 | **`web-a/`** | Next.js App Router (Tailwind) — port 3001 | **Vercel** (`dasso-test`) | App A: giao diện đăng nhập kép (Server Email OTP + Keycloak SSO client `app-a`). |
 | **`web-b/`** | Next.js App Router (Tailwind) — port 3002 | **Vercel** (`dasso-test-b`) | App B: giao diện đăng nhập kép (Server Email OTP + Keycloak SSO client `app-b`). |
 | **`web-c/`** | React 19 + Vite — port 3003 | Chỉ chạy local | App C: mock SPA để test package trên stack Vite (Keycloak SSO client `app-c`). |
+| **`ricotdin/`** | React 19 + Vite (port 3004) + FastAPI (port 4004) | Chỉ chạy local | Mock app FE + BE để chuẩn bị package DaSSO cho backend Python (Keycloak SSO client `app-ricotdin`). Xem [ricotdin/README.md](ricotdin/README.md). |
 | **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`. Xem [packages/auth/README.md](packages/auth/README.md). |
 
 ---

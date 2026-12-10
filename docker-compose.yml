@@ -78,6 +78,39 @@ services:
       VITE_KEYCLOAK_REALM: dasso
     restart: unless-stopped
 
+  # Ricotdin: React 19 + Vite :3004, FastAPI backend :4004. See ricotdin/README.md.
+  ricotdin-server:
+    build:
+      context: ./ricotdin/server
+    container_name: dasso-ricotdin-server
+    ports:
+      - "4004:4004"
+    environment:
+      CLIENT_ORIGIN: http://localhost:3004
+      # The container reaches Keycloak through the host; tokens are issued for localhost:8080
+      KEYCLOAK_URL: http://host.docker.internal:8080
+      KEYCLOAK_PUBLIC_URL: http://localhost:8080
+      KEYCLOAK_REALM: dasso
+      KEYCLOAK_CLIENT_ID: app-ricotdin
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${RICOTDIN_KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  ricotdin-web:
+    build:
+      context: ./ricotdin/web
+      dockerfile_inline: *web_dockerfile
+    container_name: dasso-ricotdin-web
+    command: ["npm", "run", "dev", "--", "--host"]
+    ports:
+      - "3004:3004"
+    environment:
+      VITE_KEYCLOAK_URL: http://localhost:8080
+      VITE_KEYCLOAK_REALM: dasso
+      VITE_SERVER_URL: http://localhost:4004
+    restart: unless-stopped
+
   # Optional local PostgreSQL if testing without Supabase
   # Run: docker compose --profile local-db up -d
   postgres:
