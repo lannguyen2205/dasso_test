@@ -178,6 +178,23 @@ services:
       VITE_SERVER_URL: http://localhost:4003
     restart: unless-stopped
 
+  # Calechip: React 19 + Vite :3006. Its backend is a local Supabase stack (:54321), which is not a
+  # compose service: start it first with `cd calechip && npx supabase start` (see calechip/README.md).
+  # Run: docker compose up calechip-web
+  calechip-web:
+    build:
+      context: ./calechip/web
+      dockerfile_inline: *web_dockerfile
+    container_name: dasso-calechip-web
+    command: ["npm", "run", "dev", "--", "--host"]
+    ports:
+      - "3006:3006"
+    environment:
+      VITE_KEYCLOAK_URL: http://localhost:8080
+      VITE_KEYCLOAK_REALM: dasso
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+    restart: unless-stopped
+
   # Optional local PostgreSQL if testing without Supabase
   # Run: docker compose --profile local-db up -d
   postgres:

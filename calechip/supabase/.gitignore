@@ -1,0 +1,7 @@
+# Supabase CLI working files
+.branches
+.temp
+
+# Function secrets (functions/.env.example is the committed template)
+.env
+.env.local
