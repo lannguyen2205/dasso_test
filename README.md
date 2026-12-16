@@ -19,6 +19,7 @@ Tài liệu hướng dẫn thiết lập và triển khai tự động độc l�
 | **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`. Xem [packages/auth/README.md](packages/auth/README.md). |
 | **`risk-tracker/`** | Java 21 (Spring Boot) + PostgreSQL 16 + React 19/TypeScript (Vite) — port 4003 / 3005 | Chỉ chạy local | Mock app trên stack Java: tài khoản nội bộ (Email OTP) + Keycloak SSO client `risk-tracker`, backend xác thực token Keycloak. Xem [risk-tracker/README.md](risk-tracker/README.md). |
 | **`calechip/`** | React 19 + Vite (port 3006) + Supabase local (Auth, RLS, Edge Functions — port 54321) | Chỉ chạy local | Mock app không có server tự viết: tài khoản nội bộ dùng Supabase Auth (Email OTP), Edge Function xác thực token Keycloak (SSO client `calechip`). Xem [calechip/README.md](calechip/README.md). |
+| **`cert-tracker/`** | Next.js 16 (port 3007) + Rust (Axum, SQLite — port 4005) | Chỉ chạy local | Mock app trên stack Rust: tài khoản nội bộ (Email OTP) + Keycloak SSO client `cert-tracker`, backend xác thực token Keycloak (JWKS). Xem [cert-tracker/README.md](cert-tracker/README.md). |
 | **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`, `risk-tracker/web`. Xem [packages/auth/README.md](packages/auth/README.md). |
 
 ---

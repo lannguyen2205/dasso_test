@@ -195,6 +195,42 @@ services:
       VITE_SUPABASE_URL: http://127.0.0.1:54321
     restart: unless-stopped
 
+  # Cert Tracker: Next.js :3007 + Rust (Axum, SQLite) :4005. Local accounts and Keycloak SSO
+  # (client "cert-tracker"). See cert-tracker/README.md.
+  # Run: docker compose up -d --build cert-tracker-web cert-tracker-server
+  cert-tracker-server:
+    build:
+      context: ./cert-tracker/server
+    container_name: dasso-cert-tracker-server
+    environment:
+      CLIENT_ORIGIN: http://localhost:3007
+      # "iss" of the tokens = the Keycloak URL the browser uses; the server itself reaches
+      # Keycloak through the compose network.
+      KEYCLOAK_ISSUER_URI: http://localhost:8080/realms/dasso
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/dasso/protocol/openid-connect/certs
+      KEYCLOAK_ADMIN_URL: http://keycloak:8080
+      KEYCLOAK_CLIENT_ID: cert-tracker
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+    volumes:
+      - cert_tracker_data:/data
+    ports:
+      - "4005:4005"
+    restart: unless-stopped
+
+  cert-tracker-web:
+    build:
+      context: ./cert-tracker/web
+      dockerfile_inline: *web_dockerfile
+    container_name: dasso-cert-tracker-web
+    ports:
+      - "3007:3007"
+    environment:
+      NEXT_PUBLIC_KEYCLOAK_URL: http://localhost:8080
+      NEXT_PUBLIC_KEYCLOAK_REALM: dasso
+      NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: cert-tracker
+      NEXT_PUBLIC_SERVER_URL: http://localhost:4005
+    restart: unless-stopped
+
   # Optional local PostgreSQL if testing without Supabase
   # Run: docker compose --profile local-db up -d
   postgres:
@@ -215,3 +251,4 @@ services:
 volumes:
   postgres_data:
   risk_tracker_db_data:
+  cert_tracker_data:

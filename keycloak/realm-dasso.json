@@ -138,6 +138,24 @@
       }
     },
     {
+      "clientId": "cert-tracker",
+      "name": "Cert Tracker",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:3007",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:3007/*"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "+"
+      }
+    },
+    {
       "clientId": "dasso-admin-api",
       "name": "DaSSO Admin API (server-a / server-b)",
       "enabled": true,
