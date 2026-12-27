@@ -1,0 +1,54 @@
+{
+  "name": "@dassoauth/auth",
+  "version": "0.1.0",
+  "description": "Shared Keycloak (OIDC) integration for DaSSO front-end apps: framework-agnostic core + React bindings.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./silent-check-sso.html": "./assets/silent-check-sso.html",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dasso-auth": "./bin/dasso-auth.mjs"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "bin"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "keycloak-js": "26.2.5"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "react": "19.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

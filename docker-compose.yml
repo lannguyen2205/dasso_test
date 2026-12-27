@@ -14,6 +14,13 @@ services:
       KC_PROXY_HEADERS: "xforwarded"
       KC_HTTP_ENABLED: "true"
       KC_HOSTNAME_STRICT: "false"
+      # The URL browsers use to reach Keycloak. Everything Keycloak hands to a user (token
+      # issuer, links in emails, redirects) is built from it. Without it Keycloak copies the
+      # host of the incoming request, so a backend calling http://keycloak:8080 from inside
+      # the compose network made Keycloak email links to http://keycloak:8080.
+      KC_HOSTNAME: ${KC_HOSTNAME:-http://localhost:8080}
+      # Still answer server-to-server calls (token, JWKS, Admin API) on the internal hostname.
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     ports:
       - "8080:8080"
     restart: unless-stopped
@@ -30,7 +37,8 @@ services:
       - "4000:4000"
     restart: unless-stopped
 
-  # Two Next.js apps for testing Keycloak SSO: App A :3001, App B :3002 (see README.md)
+  # Mock apps for testing Keycloak SSO through the shared @dassoauth/auth package:
+  # App A :3001 and App B :3002 (Next.js), App C :3003 (React + Vite). See README.md.
   web-a:
     build:
       context: ./web-a
@@ -47,7 +55,7 @@ services:
     environment:
       NEXT_PUBLIC_KEYCLOAK_URL: http://localhost:8080
       NEXT_PUBLIC_KEYCLOAK_REALM: dasso
-      NEXT_PUBLIC_SERVER_URL: http://localhost:4000
+      NEXT_PUBLIC_SERVER_URL: http://localhost:4001
     restart: unless-stopped
 
   web-b:
@@ -60,7 +68,167 @@ services:
     environment:
       NEXT_PUBLIC_KEYCLOAK_URL: http://localhost:8080
       NEXT_PUBLIC_KEYCLOAK_REALM: dasso
-      NEXT_PUBLIC_SERVER_URL: http://localhost:4000
+      NEXT_PUBLIC_SERVER_URL: http://localhost:4002
+    restart: unless-stopped
+
+  web-c:
+    build:
+      context: ./web-c
+      dockerfile_inline: *web_dockerfile
+    container_name: dasso-web-c
+    # Vite only listens on localhost by default; --host makes it reachable from outside the container
+    command: ["npm", "run", "dev", "--", "--host"]
+    ports:
+      - "3003:3003"
+    environment:
+      VITE_KEYCLOAK_URL: http://localhost:8080
+      VITE_KEYCLOAK_REALM: dasso
+    restart: unless-stopped
+
+  # Ricotdin: React 19 + Vite :3004, FastAPI backend :4004. See ricotdin/README.md.
+  ricotdin-server:
+    build:
+      context: ./ricotdin/server
+    container_name: dasso-ricotdin-server
+    ports:
+      - "4004:4004"
+    environment:
+      CLIENT_ORIGIN: http://localhost:3004
+      # The container reaches Keycloak through the host; tokens are issued for localhost:8080
+      KEYCLOAK_URL: http://host.docker.internal:8080
+      KEYCLOAK_PUBLIC_URL: http://localhost:8080
+      KEYCLOAK_REALM: dasso
+      KEYCLOAK_CLIENT_ID: app-ricotdin
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${RICOTDIN_KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  ricotdin-web:
+    build:
+      context: ./ricotdin/web
+      dockerfile_inline: *web_dockerfile
+    container_name: dasso-ricotdin-web
+    command: ["npm", "run", "dev", "--", "--host"]
+    ports:
+      - "3004:3004"
+    environment:
+      VITE_KEYCLOAK_URL: http://localhost:8080
+      VITE_KEYCLOAK_REALM: dasso
+      VITE_SERVER_URL: http://localhost:4004
+    restart: unless-stopped
+
+  # Risk Tracker mock app: Java 21 (Spring Boot) :4003 + PostgreSQL 16 :5433 + React 19 :3005.
+  # Local accounts and Keycloak SSO (client "risk-tracker"). See risk-tracker/README.md.
+  # Run: docker compose up -d --build risk-tracker-web risk-tracker-server
+  risk-tracker-db:
+    image: postgres:16-alpine
+    container_name: risk-tracker-db
+    environment:
+      POSTGRES_DB: risk_tracker
+      POSTGRES_USER: risk_tracker
+      POSTGRES_PASSWORD: risk_tracker
+    volumes:
+      - risk_tracker_db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U risk_tracker -d risk_tracker"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  risk-tracker-server:
+    build:
+      context: ./risk-tracker/server
+      dockerfile: Dockerfile
+    container_name: risk-tracker-server
+    depends_on:
+      risk-tracker-db:
+        condition: service_healthy
+    environment:
+      PORT: 4003
+      DATABASE_URL: jdbc:postgresql://risk-tracker-db:5432/risk_tracker
+      DATABASE_USERNAME: risk_tracker
+      DATABASE_PASSWORD: risk_tracker
+      CLIENT_ORIGIN: http://localhost:3005
+      # "iss" of the tokens = the Keycloak URL the browser uses; the server itself reaches
+      # Keycloak through the compose network.
+      KEYCLOAK_ISSUER_URI: http://localhost:8080/realms/dasso
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/dasso/protocol/openid-connect/certs
+      KEYCLOAK_ADMIN_URL: http://keycloak:8080
+      # Secret of client "dasso-admin-api"; the default is the one in keycloak/realm-dasso.json
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+    ports:
+      - "4003:4003"
+    restart: unless-stopped
+
+  risk-tracker-web:
+    build:
+      context: ./risk-tracker/web
+      dockerfile_inline: *web_dockerfile
+    container_name: risk-tracker-web
+    command: ["npm", "run", "dev", "--", "--host"]
+    ports:
+      - "3005:3005"
+    environment:
+      VITE_KEYCLOAK_URL: http://localhost:8080
+      VITE_KEYCLOAK_REALM: dasso
+      VITE_SERVER_URL: http://localhost:4003
+    restart: unless-stopped
+
+  # Calechip: React 19 + Vite :3006. Its backend is a local Supabase stack (:54321), which is not a
+  # compose service: start it first with `cd calechip && npx supabase start` (see calechip/README.md).
+  # Run: docker compose up calechip-web
+  calechip-web:
+    build:
+      context: ./calechip/web
+      dockerfile_inline: *web_dockerfile
+    container_name: dasso-calechip-web
+    command: ["npm", "run", "dev", "--", "--host"]
+    ports:
+      - "3006:3006"
+    environment:
+      VITE_KEYCLOAK_URL: http://localhost:8080
+      VITE_KEYCLOAK_REALM: dasso
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+    restart: unless-stopped
+
+  # Cert Tracker: Next.js :3007 + Rust (Axum, SQLite) :4005. Local accounts and Keycloak SSO
+  # (client "cert-tracker"). See cert-tracker/README.md.
+  # Run: docker compose up -d --build cert-tracker-web cert-tracker-server
+  cert-tracker-server:
+    build:
+      context: ./cert-tracker/server
+    container_name: dasso-cert-tracker-server
+    environment:
+      CLIENT_ORIGIN: http://localhost:3007
+      # "iss" of the tokens = the Keycloak URL the browser uses; the server itself reaches
+      # Keycloak through the compose network.
+      KEYCLOAK_ISSUER_URI: http://localhost:8080/realms/dasso
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/dasso/protocol/openid-connect/certs
+      KEYCLOAK_ADMIN_URL: http://keycloak:8080
+      KEYCLOAK_CLIENT_ID: cert-tracker
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+    volumes:
+      - cert_tracker_data:/data
+    ports:
+      - "4005:4005"
+    restart: unless-stopped
+
+  cert-tracker-web:
+    build:
+      context: ./cert-tracker/web
+      dockerfile_inline: *web_dockerfile
+    container_name: dasso-cert-tracker-web
+    ports:
+      - "3007:3007"
+    environment:
+      NEXT_PUBLIC_KEYCLOAK_URL: http://localhost:8080
+      NEXT_PUBLIC_KEYCLOAK_REALM: dasso
+      NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: cert-tracker
+      NEXT_PUBLIC_SERVER_URL: http://localhost:4005
     restart: unless-stopped
 
   # Optional local PostgreSQL if testing without Supabase
@@ -82,3 +250,5 @@ services:
 
 volumes:
   postgres_data:
+  risk_tracker_db_data:
+  cert_tracker_data:

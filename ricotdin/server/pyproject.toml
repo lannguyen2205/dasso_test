@@ -1,0 +1,20 @@
+[project]
+name = "ricotdin-server"
+version = "0.1.0"
+description = "FastAPI backend of the Ricotdin mock app (DaSSO / Keycloak SSO)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "B", "UP", "SIM", "I", "ARG", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Inline HTML email template
+"app/services/email.py" = ["E501"]

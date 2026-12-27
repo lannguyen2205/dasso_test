@@ -1,0 +1,31 @@
+# Local Supabase stack for Calechip. Run the CLI from calechip/ (the folder that contains supabase/):
+#   npx supabase start | status | stop
+# Only the settings that differ from the CLI defaults are listed; everything else (ports 54321-54324,
+# Studio, the local mail inbox, ...) keeps its default.
+project_id = "calechip"
+
+[auth]
+# The Vite dev server; its port is fixed because it is part of the Keycloak redirect URI too
+site_url = "http://localhost:3006"
+additional_redirect_urls = ["http://127.0.0.1:3006"]
+
+[auth.email]
+# A new account has no session until the 6-digit code from the email is verified
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 300
+# Let "Gửi lại mã OTP" work right away while testing
+max_frequency = "1s"
+
+[auth.email.template.confirmation]
+subject = "Mã xác thực Calechip"
+content_path = "./supabase/templates/confirmation.html"
+
+# Both functions check the bearer token in code. The gateway check must be off for `me` because it
+# also receives Keycloak tokens, which the gateway would reject; it is off for `keycloak-account`
+# so that a wrong token gets the same JSON error envelope instead of the gateway's own reply.
+[functions.me]
+verify_jwt = false
+
+[functions.keycloak-account]
+verify_jwt = false

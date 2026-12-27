@@ -14,6 +14,13 @@ Tài liệu hướng dẫn thiết lập và triển khai tự động độc l�
 | **`server-b/`** | NestJS Backend App B (port 4002) | **Railway** | Authentication API độc lập (Email OTP, Supabase schema `server_b`, JWT). |
 | **`web-a/`** | Next.js App Router (Tailwind) — port 3001 | **Vercel** (`dasso-test`) | App A: giao diện đăng nhập kép (Server Email OTP + Keycloak SSO client `app-a`). |
 | **`web-b/`** | Next.js App Router (Tailwind) — port 3002 | **Vercel** (`dasso-test-b`) | App B: giao diện đăng nhập kép (Server Email OTP + Keycloak SSO client `app-b`). |
+| **`web-c/`** | React 19 + Vite — port 3003 | Chỉ chạy local | App C: mock SPA để test package trên stack Vite (Keycloak SSO client `app-c`). |
+| **`ricotdin/`** | React 19 + Vite (port 3004) + FastAPI (port 4004) | Chỉ chạy local | Mock app FE + BE để chuẩn bị package DaSSO cho backend Python (Keycloak SSO client `app-ricotdin`). Xem [ricotdin/README.md](ricotdin/README.md). |
+| **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`. Xem [packages/auth/README.md](packages/auth/README.md). |
+| **`risk-tracker/`** | Java 21 (Spring Boot) + PostgreSQL 16 + React 19/TypeScript (Vite) — port 4003 / 3005 | Chỉ chạy local | Mock app trên stack Java: tài khoản nội bộ (Email OTP) + Keycloak SSO client `risk-tracker`, backend xác thực token Keycloak. Xem [risk-tracker/README.md](risk-tracker/README.md). |
+| **`calechip/`** | React 19 + Vite (port 3006) + Supabase local (Auth, RLS, Edge Functions — port 54321) | Chỉ chạy local | Mock app không có server tự viết: tài khoản nội bộ dùng Supabase Auth (Email OTP), Edge Function xác thực token Keycloak (SSO client `calechip`). Xem [calechip/README.md](calechip/README.md). |
+| **`cert-tracker/`** | Next.js 16 (port 3007) + Rust (Axum, SQLite — port 4005) | Chỉ chạy local | Mock app trên stack Rust: tài khoản nội bộ (Email OTP) + Keycloak SSO client `cert-tracker`, backend xác thực token Keycloak (JWKS). Xem [cert-tracker/README.md](cert-tracker/README.md). |
+| **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`, `risk-tracker/web`. Xem [packages/auth/README.md](packages/auth/README.md). |
 
 ---
 
