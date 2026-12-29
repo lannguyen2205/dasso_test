@@ -19,8 +19,8 @@ export const AppDefaults = {
   KEYCLOAK: {
     URL: "http://localhost:8080",
     REALM: "dasso",
-    CLIENT_ID: "simap-test",
-    ADMIN_CLIENT_ID: "dasso-admin-api",
+    CLIENT_ID: "simap",
+    ADMIN_CLIENT_ID: "simap-backend",
     SET_PASSWORD_LINK_LIFESPAN_SECONDS: 43200, // 12 hours
   },
   AVATAR: {

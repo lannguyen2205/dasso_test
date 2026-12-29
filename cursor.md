@@ -39,9 +39,9 @@ UI chính: `web-a|web-b|simap_test/src/components/AuthPanel.tsx`. Simap đăng k
 ## Keycloak
 
 - Realm: **`dasso`** (`keycloak/realm-dasso.json`)
-- Public clients (PKCE S256): `app-a` → `:3001`, `app-b` → `:3002`, `app-c` → `:3003`, `app-ricotdin` → `:3004`, `simap-test` → `:3010` + `:3011`
+- Public clients (PKCE S256): `app-a` → `:3001`, `app-b` → `:3002`, `app-c` → `:3003`, `ricotdin` → `:3004`, `risk-tracker` → `:3005`, `calechip` → `:3006`, `cert-tracker` → `:3007`, `simap` → `:3010` + `:3011`
 - Mẫu gắn SSO vào app mới (Next.js 16): `simap_test/` + `simap_test/INTEGRATION.md` (port **3011**)
-- Admin / service client: `dasso-admin-api` (server dùng để tạo user / gửi link set password)
+- Backend clients (service account, `manage-users` + `view-users`): mỗi app có backend có một client riêng `<app>-backend` (`app-a-backend`, `app-b-backend`, `ricotdin-backend`, `simap-backend`, `risk-tracker-backend`, `calechip-backend`, `cert-tracker-backend`), server dùng để tạo user / gửi link set password. Secret local: `<app>-backend-secret-local`
 - User test SSO: `testuser` / `Test@123`
 - Local quick start: xem `README.md` mục “Test SSO Local”
 

@@ -20,7 +20,7 @@ export const AppDefaults = {
     URL: "http://localhost:8080",
     REALM: "dasso",
     CLIENT_ID: "app-a",
-    ADMIN_CLIENT_ID: "dasso-admin-api",
+    ADMIN_CLIENT_ID: "app-a-backend",
     SET_PASSWORD_LINK_LIFESPAN_SECONDS: 43200, // 12 hours
   },
   AVATAR: {

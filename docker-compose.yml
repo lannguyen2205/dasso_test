@@ -98,8 +98,11 @@ services:
       KEYCLOAK_URL: http://host.docker.internal:8080
       KEYCLOAK_PUBLIC_URL: http://localhost:8080
       KEYCLOAK_REALM: dasso
-      KEYCLOAK_CLIENT_ID: app-ricotdin
-      KEYCLOAK_ADMIN_CLIENT_SECRET: ${RICOTDIN_KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+      # Front-end client: the only "azp" this API accepts
+      KEYCLOAK_CLIENT_ID: ricotdin
+      # This backend's own service-account client; the default secret is the one in keycloak/realm-dasso.json
+      KEYCLOAK_ADMIN_CLIENT_ID: ricotdin-backend
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${RICOTDIN_BACKEND_SECRET:-ricotdin-backend-secret-local}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
@@ -158,8 +161,11 @@ services:
       KEYCLOAK_ISSUER_URI: http://localhost:8080/realms/dasso
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/dasso/protocol/openid-connect/certs
       KEYCLOAK_ADMIN_URL: http://keycloak:8080
-      # Secret of client "dasso-admin-api"; the default is the one in keycloak/realm-dasso.json
-      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+      # Front-end client: the only "azp" this API accepts
+      KEYCLOAK_CLIENT_ID: risk-tracker
+      # This backend's own service-account client; the default secret is the one in keycloak/realm-dasso.json
+      KEYCLOAK_ADMIN_CLIENT_ID: risk-tracker-backend
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${RISK_TRACKER_BACKEND_SECRET:-risk-tracker-backend-secret-local}
     ports:
       - "4003:4003"
     restart: unless-stopped
@@ -209,8 +215,11 @@ services:
       KEYCLOAK_ISSUER_URI: http://localhost:8080/realms/dasso
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/dasso/protocol/openid-connect/certs
       KEYCLOAK_ADMIN_URL: http://keycloak:8080
+      # Front-end client: the only "azp" this API accepts
       KEYCLOAK_CLIENT_ID: cert-tracker
-      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-dasso-admin-secret-local}
+      # This backend's own service-account client; the default secret is the one in keycloak/realm-dasso.json
+      KEYCLOAK_ADMIN_CLIENT_ID: cert-tracker-backend
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${CERT_TRACKER_BACKEND_SECRET:-cert-tracker-backend-secret-local}
     volumes:
       - cert_tracker_data:/data
     ports:

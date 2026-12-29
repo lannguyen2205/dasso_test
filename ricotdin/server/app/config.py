@@ -63,10 +63,11 @@ class Settings:
     # Only differs from KEYCLOAK_URL when the server reaches Keycloak through another host (e.g. Docker).
     keycloak_public_url: str = _env("KEYCLOAK_PUBLIC_URL", _env("KEYCLOAK_URL", "http://localhost:8080")).rstrip("/")
     keycloak_realm: str = _env("KEYCLOAK_REALM", "dasso")
-    keycloak_client_id: str = _env("KEYCLOAK_CLIENT_ID", "app-ricotdin")
+    keycloak_client_id: str = _env("KEYCLOAK_CLIENT_ID", "ricotdin")
     # Clients (`azp` claim) whose tokens this API accepts. Empty = any client of the realm.
     keycloak_allowed_clients: list[str] = field(default_factory=lambda: _env_list("KEYCLOAK_ALLOWED_CLIENTS"))
-    keycloak_admin_client_id: str = _env("KEYCLOAK_ADMIN_CLIENT_ID", "dasso-admin-api")
+    # This backend's own service-account client; the front-end signs in with KEYCLOAK_CLIENT_ID.
+    keycloak_admin_client_id: str = _env("KEYCLOAK_ADMIN_CLIENT_ID", "ricotdin-backend")
     keycloak_admin_client_secret: str = _env("KEYCLOAK_ADMIN_CLIENT_SECRET")
     set_password_link_lifespan_seconds: int = 43200  # 12 hours
 

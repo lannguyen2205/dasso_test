@@ -101,7 +101,7 @@ impl Config {
                 admin: KeycloakAdminConfig {
                     url: var("KEYCLOAK_ADMIN_URL", "http://localhost:8080").trim_end_matches('/').to_owned(),
                     realm: var("KEYCLOAK_REALM", "dasso"),
-                    client_id: var("KEYCLOAK_ADMIN_CLIENT_ID", "dasso-admin-api"),
+                    client_id: var("KEYCLOAK_ADMIN_CLIENT_ID", "cert-tracker-backend"),
                     client_secret: var("KEYCLOAK_ADMIN_CLIENT_SECRET", ""),
                     set_password_link_lifespan: Duration::from_secs(12 * 3600),
                 },

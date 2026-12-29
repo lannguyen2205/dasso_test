@@ -10,8 +10,8 @@ const internalUrl = env("KEYCLOAK_URL", "http://host.docker.internal:8080");
 const publicUrl = env("KEYCLOAK_PUBLIC_URL", "http://localhost:8080");
 const realm = env("KEYCLOAK_REALM", "dasso");
 const clientId = env("KEYCLOAK_CLIENT_ID", "calechip");
-const adminClientId = env("KEYCLOAK_ADMIN_CLIENT_ID", "dasso-admin-api");
-const adminClientSecret = env("KEYCLOAK_ADMIN_CLIENT_SECRET", "dasso-admin-secret-local");
+const adminClientId = env("KEYCLOAK_ADMIN_CLIENT_ID", "calechip-backend");
+const adminClientSecret = env("KEYCLOAK_ADMIN_CLIENT_SECRET", "calechip-backend-secret-local");
 const clientOrigin = env("CLIENT_ORIGIN", "http://localhost:3006");
 
 const issuer = `${publicUrl}/realms/${realm}`;

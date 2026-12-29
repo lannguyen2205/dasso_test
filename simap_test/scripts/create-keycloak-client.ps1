@@ -1,4 +1,4 @@
-﻿# Creates (or updates) public Keycloak client "simap-test" for local demo.
+﻿# Creates (or updates) public Keycloak client "simap" for local demo.
 # Supports BOTH apps:
 #   - D:\demo\simap_test              -> http://localhost:3010
 #   - D:\demo\dasso_test\simap_test   -> http://localhost:3011
@@ -7,7 +7,7 @@
 $ErrorActionPreference = 'Stop'
 $kcUrl = if ($env:KEYCLOAK_URL) { $env:KEYCLOAK_URL.TrimEnd('/') } else { 'http://localhost:8080' }
 $realm = 'dasso'
-$clientId = 'simap-test'
+$clientId = 'simap'
 $redirectUris = @(
 	'http://localhost:3010/*',
 	'http://localhost:3011/*'

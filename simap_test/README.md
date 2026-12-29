@@ -7,7 +7,7 @@ Stack đầy đủ cho Simap (Next.js 16 + NestJS), tách biệt data thường 
 | **Web** (Next.js App Router) | `simap_test/` (root) | **3011** |
 | **API** (NestJS) | `simap_test/server/` | **4003** |
 | Schema DB riêng | `server_simap` | — |
-| Keycloak client (SSO chung) | `simap-test` | realm `dasso` |
+| Keycloak client (SSO chung) | `simap` (frontend), `simap-backend` (server) | realm `dasso` |
 
 - **Đăng nhập / đăng ký thường** → chỉ `server/` (schema `server_simap`)
 - **SSO Keycloak** → data dùng chung realm `dasso`

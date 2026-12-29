@@ -1,5 +1,5 @@
 import { appConfig } from "./app.config";
-import { supabase } from "./supabase";
+import { supabase} from "./supabase";
 
 /** Envelope returned by the Edge Functions (same as server-a / ricotdin / risk-tracker). */
 export type ApiResponse<T> =

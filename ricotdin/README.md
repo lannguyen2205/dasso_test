@@ -4,7 +4,7 @@ Mock app có cả FE và BE, dùng để chuẩn bị package DaSSO cho backend 
 `web-a` / `server-a`:
 
 - Đăng ký email + OTP 6 số, đăng nhập email/username + mật khẩu (JWT HS256 do server cấp).
-- Đăng nhập Keycloak SSO qua `@dassoauth/auth` (client `app-ricotdin`), SSO chéo với App A/B/C.
+- Đăng nhập Keycloak SSO qua `@dassoauth/auth` (client `ricotdin`), SSO chéo với App A/B/C.
 - "Tích hợp đăng nhập Keycloak SSO": tạo user Keycloak từ tài khoản nội bộ qua Admin API và gửi mail đặt mật khẩu.
 - **Khác với server-a:** API protected nhận **cả token Keycloak** và **xác thực chữ ký qua JWKS** của realm
   (server-a chỉ decode payload). Ở màn hình SSO có nút gọi `GET /api/v1/auth/me` bằng token Keycloak.
@@ -16,7 +16,7 @@ Mock app có cả FE và BE, dùng để chuẩn bị package DaSSO cho backend 
 
 ## Chạy local
 
-Cần Keycloak với realm `dasso` đã có client `app-ricotdin` (xem [README gốc](../README.md#-test-sso-local-với-web-a-và-web-b),
+Cần Keycloak với realm `dasso` đã có client `ricotdin` và `ricotdin-backend` (xem [README gốc](../README.md#-test-sso-local-với-web-a-và-web-b),
 file [`keycloak/realm-dasso.json`](../keycloak/realm-dasso.json)).
 
 ```bash
@@ -24,7 +24,7 @@ file [`keycloak/realm-dasso.json`](../keycloak/realm-dasso.json)).
 cd ricotdin/server
 python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-cp .env.example .env                             # điền KEYCLOAK_ADMIN_CLIENT_SECRET nếu cần nút "Tích hợp SSO"
+cp .env.example .env                             # điền KEYCLOAK_ADMIN_CLIENT_SECRET (secret của client ricotdin-backend) nếu cần nút "Tích hợp SSO"
 uvicorn app.main:app --reload --port 4004        # Swagger: http://localhost:4004/api/docs
 
 # Frontend

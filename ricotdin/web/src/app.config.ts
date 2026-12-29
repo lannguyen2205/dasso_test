@@ -15,7 +15,7 @@ export const appConfig = {
   keycloak: {
     url: import.meta.env.VITE_KEYCLOAK_URL ?? "http://localhost:8080",
     realm: import.meta.env.VITE_KEYCLOAK_REALM ?? "dasso",
-    clientId: import.meta.env.VITE_KEYCLOAK_CLIENT_ID ?? "app-ricotdin",
+    clientId: import.meta.env.VITE_KEYCLOAK_CLIENT_ID ?? "ricotdin",
   },
   // FastAPI backend
   serverUrl: import.meta.env.VITE_SERVER_URL ?? "http://localhost:4004",

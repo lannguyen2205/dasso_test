@@ -1,5 +1,5 @@
 // Dual auth: Server OTP → simap_test/server (schema server_simap riêng).
-// Keycloak SSO → realm dasso / client simap-test (data dùng chung).
+// Keycloak SSO → realm dasso / client simap (data dùng chung).
 export const appConfig = {
 	name: 'Simap Test',
 	otherAppName: 'App A',
@@ -16,7 +16,7 @@ export const appConfig = {
 		url: process.env.NEXT_PUBLIC_KEYCLOAK_URL ?? 'http://localhost:8080',
 		realm: process.env.NEXT_PUBLIC_KEYCLOAK_REALM ?? 'dasso',
 		clientId:
-			process.env.NEXT_PUBLIC_KEYCLOAK_CLIENT_ID ?? 'simap-test',
+			process.env.NEXT_PUBLIC_KEYCLOAK_CLIENT_ID ?? 'simap',
 	},
 	serverUrl:
 		process.env.NEXT_PUBLIC_SERVER_SIMAP_URL ??

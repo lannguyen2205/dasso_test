@@ -15,7 +15,7 @@ Tài liệu hướng dẫn thiết lập và triển khai tự động độc l�
 | **`web-a/`** | Next.js App Router (Tailwind) — port 3001 | **Vercel** (`dasso-test`) | App A: giao diện đăng nhập kép (Server Email OTP + Keycloak SSO client `app-a`). |
 | **`web-b/`** | Next.js App Router (Tailwind) — port 3002 | **Vercel** (`dasso-test-b`) | App B: giao diện đăng nhập kép (Server Email OTP + Keycloak SSO client `app-b`). |
 | **`web-c/`** | React 19 + Vite — port 3003 | Chỉ chạy local | App C: mock SPA để test package trên stack Vite (Keycloak SSO client `app-c`). |
-| **`ricotdin/`** | React 19 + Vite (port 3004) + FastAPI (port 4004) | Chỉ chạy local | Mock app FE + BE để chuẩn bị package DaSSO cho backend Python (Keycloak SSO client `app-ricotdin`). Xem [ricotdin/README.md](ricotdin/README.md). |
+| **`ricotdin/`** | React 19 + Vite (port 3004) + FastAPI (port 4004) | Chỉ chạy local | Mock app FE + BE để chuẩn bị package DaSSO cho backend Python (Keycloak SSO client `ricotdin`). Xem [ricotdin/README.md](ricotdin/README.md). |
 | **`packages/auth/`** | npm package `@dassoauth/auth` | **npm registry** (public) | Code tích hợp Keycloak dùng chung cho `web-a`, `web-b`, `web-c`. Xem [packages/auth/README.md](packages/auth/README.md). |
 | **`risk-tracker/`** | Java 21 (Spring Boot) + PostgreSQL 16 + React 19/TypeScript (Vite) — port 4003 / 3005 | Chỉ chạy local | Mock app trên stack Java: tài khoản nội bộ (Email OTP) + Keycloak SSO client `risk-tracker`, backend xác thực token Keycloak. Xem [risk-tracker/README.md](risk-tracker/README.md). |
 | **`calechip/`** | React 19 + Vite (port 3006) + Supabase local (Auth, RLS, Edge Functions — port 54321) | Chỉ chạy local | Mock app không có server tự viết: tài khoản nội bộ dùng Supabase Auth (Email OTP), Edge Function xác thực token Keycloak (SSO client `calechip`). Xem [calechip/README.md](calechip/README.md). |
@@ -158,7 +158,10 @@ Hệ thống sử dụng cơ chế Multi-Pipeline trên nhánh **`deploy`** vớ
 ## 🔐 Test SSO Local với `web-a` và `web-b`
 
 ### 1. Chạy Keycloak local (có sẵn realm `dasso`)
-File [`keycloak/realm-dasso.json`](keycloak/realm-dasso.json) tạo realm `dasso`, 2 public client `app-a` (redirect `http://localhost:3001/*`) và `app-b` (redirect `http://localhost:3002/*`) dùng PKCE S256, cùng user test **`testuser` / `Test@123`**.
+File [`keycloak/realm-dasso.json`](keycloak/realm-dasso.json) tạo realm `dasso` và user test **`testuser` / `Test@123`**. Mỗi app có hai client, theo đúng cách tổ chức của project `dasso`:
+
+- **Frontend `<app>`**: public client, Authorization Code + PKCE S256, dùng cho trình duyệt đăng nhập (`app-a`, `app-b`, `app-c`, `ricotdin`, `simap`, `risk-tracker`, `calechip`, `cert-tracker`).
+- **Backend `<app>-backend`**: confidential client chỉ bật service account, có role `manage-users` và `view-users` của `realm-management`, dùng cho server gọi Admin API. Secret local là `<app>-backend-secret-local`. App C không có backend nên không có client này.
 
 ```bash
 docker run -d --name kc-local -p 8080:8080 \

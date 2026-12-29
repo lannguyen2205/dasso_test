@@ -52,7 +52,7 @@ Mọi response có dạng `{ success: true, code, data }` hoặc `{ success: fal
 | `server/src/keycloak/verifier.rs` | Verify token Keycloak: JWKS cache theo `kid` (tự tải lại khi gặp key mới), kiểm tra `iss`, `exp`, `typ = Bearer`, `azp = cert-tracker` |
 | `server/src/keycloak/claims.rs` | Claims của access token; roles = realm roles + client roles (bỏ `default-roles-*`, `offline_access`, `uma_authorization`) |
 | `server/src/keycloak/linker.rs` | JIT: tìm user theo `sub` → theo email (chỉ khi `email_verified`) → tạo mới |
-| `server/src/keycloak/admin.rs` | Admin REST API qua service account `dasso-admin-api` (client credentials) |
+| `server/src/keycloak/admin.rs` | Admin REST API qua service account của client `cert-tracker-backend` (client credentials) |
 | `server/src/keycloak/link.rs` | Tạo user Keycloak cho tài khoản nội bộ, kiểm tra lazy khi nào user đặt xong mật khẩu |
 
 Biến môi trường: xem `server/.env.example` và `web/.env.example`. Trong Docker, `KEYCLOAK_ISSUER_URI` vẫn là URL trình duyệt dùng (`http://localhost:8080/...`), còn `KEYCLOAK_JWK_SET_URI` / `KEYCLOAK_ADMIN_URL` trỏ tới hostname nội bộ.

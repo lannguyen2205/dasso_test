@@ -195,13 +195,13 @@ def _kc_token(key, **overrides):
         "iat": now,
         "exp": now + 300,
         "typ": "Bearer",
-        "azp": "app-ricotdin",
+        "azp": "ricotdin",
         "sid": "session-123",
         "preferred_username": "ssouser",
         "email": "sso-only@example.com",
         "name": "SSO User",
         "realm_access": {"roles": ["default-roles-dasso", "offline_access", "editor"]},
-        "resource_access": {"app-ricotdin": {"roles": ["viewer"]}},
+        "resource_access": {"ricotdin": {"roles": ["viewer"]}},
         **overrides,
     }
     return jwt.encode(claims, key, algorithm="RS256", headers={"kid": "test"})
@@ -235,7 +235,7 @@ def test_keycloak_token_checks(client, realm_key):
 
 
 def test_keycloak_allowed_clients(client, realm_key, monkeypatch):
-    monkeypatch.setattr(keycloak_verifier, "allowed_clients", ["app-ricotdin"])
+    monkeypatch.setattr(keycloak_verifier, "allowed_clients", ["ricotdin"])
     assert client.get("/api/v1/auth/me", headers=_bearer(_kc_token(realm_key))).status_code == 200
     res = client.get("/api/v1/auth/me", headers=_bearer(_kc_token(realm_key, azp="app-a")))
     assert res.status_code == 403

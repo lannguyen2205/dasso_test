@@ -7,175 +7,573 @@
   "loginWithEmailAllowed": true,
   "ssoSessionIdleTimeout": 1800,
   "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Administrator of internal apps"
+      },
+      {
+        "name": "member",
+        "description": "Regular team member"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "admins",
+      "realmRoles": [
+        "admin",
+        "member"
+      ]
+    },
+    {
+      "name": "members",
+      "realmRoles": [
+        "member"
+      ]
+    }
+  ],
+  "defaultGroups": [
+    "/members"
+  ],
   "clients": [
     {
       "clientId": "app-a",
       "name": "App A",
+      "description": "App A front-end: public client, Authorization Code + PKCE (@dassoauth/auth)",
       "enabled": true,
-      "publicClient": true,
       "protocol": "openid-connect",
+      "publicClient": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
       "rootUrl": "http://localhost:3001",
       "baseUrl": "/",
-      "redirectUris": ["http://localhost:3001/*"],
-      "webOrigins": ["+"],
+      "redirectUris": [
+        "http://localhost:3001/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
-      }
+      },
+      "fullScopeAllowed": false
     },
     {
       "clientId": "app-b",
       "name": "App B",
+      "description": "App B front-end: public client, Authorization Code + PKCE (@dassoauth/auth)",
       "enabled": true,
-      "publicClient": true,
       "protocol": "openid-connect",
+      "publicClient": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
       "rootUrl": "http://localhost:3002",
       "baseUrl": "/",
-      "redirectUris": ["http://localhost:3002/*"],
-      "webOrigins": ["+"],
+      "redirectUris": [
+        "http://localhost:3002/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
-      }
+      },
+      "fullScopeAllowed": false
     },
     {
       "clientId": "app-c",
       "name": "App C",
+      "description": "App C front-end: public client, Authorization Code + PKCE (@dassoauth/auth)",
       "enabled": true,
-      "publicClient": true,
       "protocol": "openid-connect",
+      "publicClient": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
       "rootUrl": "http://localhost:3003",
       "baseUrl": "/",
-      "redirectUris": ["http://localhost:3003/*"],
-      "webOrigins": ["+"],
+      "redirectUris": [
+        "http://localhost:3003/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
-      }
+      },
+      "fullScopeAllowed": false
     },
     {
-      "clientId": "app-ricotdin",
+      "clientId": "ricotdin",
       "name": "Ricotdin",
+      "description": "Ricotdin front-end: public client, Authorization Code + PKCE (@dassoauth/auth)",
       "enabled": true,
-      "publicClient": true,
       "protocol": "openid-connect",
+      "publicClient": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
       "rootUrl": "http://localhost:3004",
       "baseUrl": "/",
-      "redirectUris": ["http://localhost:3004/*"],
-      "webOrigins": ["+"],
+      "redirectUris": [
+        "http://localhost:3004/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
-      }
+      },
+      "fullScopeAllowed": false
     },
     {
-      "clientId": "simap-test",
-      "name": "Simap Test",
+      "clientId": "simap",
+      "name": "Simap",
+      "description": "Simap front-end: public client, Authorization Code + PKCE (@dassoauth/auth)",
       "enabled": true,
-      "publicClient": true,
       "protocol": "openid-connect",
+      "publicClient": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
-      "rootUrl": "http://localhost:3010",
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:3011",
       "baseUrl": "/",
       "redirectUris": [
         "http://localhost:3010/*",
         "http://localhost:3011/*"
       ],
-      "webOrigins": ["+"],
+      "webOrigins": [
+        "+"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
-      }
+      },
+      "fullScopeAllowed": false
     },
     {
       "clientId": "risk-tracker",
-      "name": "Risk Tracker",
+      "name": "RiskTracker",
+      "description": "RiskTracker front-end: public client, Authorization Code + PKCE (@dassoauth/auth)",
       "enabled": true,
-      "publicClient": true,
       "protocol": "openid-connect",
+      "publicClient": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
       "rootUrl": "http://localhost:3005",
       "baseUrl": "/",
-      "redirectUris": ["http://localhost:3005/*"],
-      "webOrigins": ["+"],
+      "redirectUris": [
+        "http://localhost:3005/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
-      }
+      },
+      "fullScopeAllowed": false
     },
     {
       "clientId": "calechip",
       "name": "Calechip",
+      "description": "Calechip front-end: public client, Authorization Code + PKCE (@dassoauth/auth)",
       "enabled": true,
-      "publicClient": true,
       "protocol": "openid-connect",
+      "publicClient": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
       "rootUrl": "http://localhost:3006",
       "baseUrl": "/",
-      "redirectUris": ["http://localhost:3006/*"],
-      "webOrigins": ["+"],
+      "redirectUris": [
+        "http://localhost:3006/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
-      }
+      },
+      "fullScopeAllowed": false
     },
     {
       "clientId": "cert-tracker",
-      "name": "Cert Tracker",
+      "name": "CertTracker",
+      "description": "CertTracker front-end: public client, Authorization Code + PKCE (@dassoauth/auth)",
       "enabled": true,
-      "publicClient": true,
       "protocol": "openid-connect",
+      "publicClient": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
       "rootUrl": "http://localhost:3007",
       "baseUrl": "/",
-      "redirectUris": ["http://localhost:3007/*"],
-      "webOrigins": ["+"],
+      "redirectUris": [
+        "http://localhost:3007/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
-      }
+      },
+      "fullScopeAllowed": false
     },
     {
-      "clientId": "dasso-admin-api",
-      "name": "DaSSO Admin API (server-a / server-b)",
+      "clientId": "app-a-backend",
+      "name": "App A backend",
+      "description": "Service account App A's backend uses to call the Admin API (create users, send set-password emails). Never expose its secret to a browser.",
       "enabled": true,
+      "protocol": "openid-connect",
       "publicClient": false,
       "clientAuthenticatorType": "client-secret",
-      "secret": "dasso-admin-secret-local",
-      "protocol": "openid-connect",
+      "secret": "app-a-backend-secret-local",
       "standardFlowEnabled": false,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
-      "serviceAccountsEnabled": true
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic",
+        "roles",
+        "kc-admin-api"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "app-b-backend",
+      "name": "App B backend",
+      "description": "Service account App B's backend uses to call the Admin API (create users, send set-password emails). Never expose its secret to a browser.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "app-b-backend-secret-local",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic",
+        "roles",
+        "kc-admin-api"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "ricotdin-backend",
+      "name": "Ricotdin backend",
+      "description": "Service account Ricotdin's backend uses to call the Admin API (create users, send set-password emails). Never expose its secret to a browser.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "ricotdin-backend-secret-local",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic",
+        "roles",
+        "kc-admin-api"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "simap-backend",
+      "name": "Simap backend",
+      "description": "Service account Simap's backend uses to call the Admin API (create users, send set-password emails). Never expose its secret to a browser.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "simap-backend-secret-local",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic",
+        "roles",
+        "kc-admin-api"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "risk-tracker-backend",
+      "name": "RiskTracker backend",
+      "description": "Service account RiskTracker's backend uses to call the Admin API (create users, send set-password emails). Never expose its secret to a browser.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "risk-tracker-backend-secret-local",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic",
+        "roles",
+        "kc-admin-api"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "calechip-backend",
+      "name": "Calechip backend",
+      "description": "Service account Calechip's backend uses to call the Admin API (create users, send set-password emails). Never expose its secret to a browser.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "calechip-backend-secret-local",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic",
+        "roles",
+        "kc-admin-api"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "cert-tracker-backend",
+      "name": "CertTracker backend",
+      "description": "Service account CertTracker's backend uses to call the Admin API (create users, send set-password emails). Never expose its secret to a browser.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "cert-tracker-backend-secret-local",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic",
+        "roles",
+        "kc-admin-api"
+      ],
+      "optionalClientScopes": []
     }
   ],
+  "scopeMappings": [
+    {
+      "client": "app-a",
+      "roles": [
+        "admin",
+        "member"
+      ]
+    },
+    {
+      "client": "app-b",
+      "roles": [
+        "admin",
+        "member"
+      ]
+    },
+    {
+      "client": "app-c",
+      "roles": [
+        "admin",
+        "member"
+      ]
+    },
+    {
+      "client": "ricotdin",
+      "roles": [
+        "admin",
+        "member"
+      ]
+    },
+    {
+      "client": "simap",
+      "roles": [
+        "admin",
+        "member"
+      ]
+    },
+    {
+      "client": "risk-tracker",
+      "roles": [
+        "admin",
+        "member"
+      ]
+    },
+    {
+      "client": "calechip",
+      "roles": [
+        "admin",
+        "member"
+      ]
+    },
+    {
+      "client": "cert-tracker",
+      "roles": [
+        "admin",
+        "member"
+      ]
+    }
+  ],
+  "clientScopeMappings": {
+    "realm-management": [
+      {
+        "client": "app-a-backend",
+        "roles": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      {
+        "client": "app-b-backend",
+        "roles": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      {
+        "client": "ricotdin-backend",
+        "roles": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      {
+        "client": "simap-backend",
+        "roles": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      {
+        "client": "risk-tracker-backend",
+        "roles": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      {
+        "client": "calechip-backend",
+        "roles": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      {
+        "client": "cert-tracker-backend",
+        "roles": [
+          "manage-users",
+          "view-users"
+        ]
+      }
+    ]
+  },
   "users": [
     {
-      "username": "service-account-dasso-admin-api",
+      "username": "service-account-app-a-backend",
       "enabled": true,
-      "serviceAccountClientId": "dasso-admin-api",
+      "serviceAccountClientId": "app-a-backend",
       "clientRoles": {
-        "realm-management": ["manage-users", "view-users"]
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      }
+    },
+    {
+      "username": "service-account-app-b-backend",
+      "enabled": true,
+      "serviceAccountClientId": "app-b-backend",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      }
+    },
+    {
+      "username": "service-account-ricotdin-backend",
+      "enabled": true,
+      "serviceAccountClientId": "ricotdin-backend",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      }
+    },
+    {
+      "username": "service-account-simap-backend",
+      "enabled": true,
+      "serviceAccountClientId": "simap-backend",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      }
+    },
+    {
+      "username": "service-account-risk-tracker-backend",
+      "enabled": true,
+      "serviceAccountClientId": "risk-tracker-backend",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      }
+    },
+    {
+      "username": "service-account-calechip-backend",
+      "enabled": true,
+      "serviceAccountClientId": "calechip-backend",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      }
+    },
+    {
+      "username": "service-account-cert-tracker-backend",
+      "enabled": true,
+      "serviceAccountClientId": "cert-tracker-backend",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
       }
     },
     {
@@ -185,7 +583,16 @@
       "firstName": "Test",
       "lastName": "User",
       "email": "testuser@example.com",
-      "credentials": [{ "type": "password", "value": "Test@123", "temporary": false }]
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test@123",
+          "temporary": false
+        }
+      ],
+      "groups": [
+        "/members"
+      ]
     }
   ]
 }

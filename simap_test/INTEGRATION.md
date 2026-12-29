@@ -7,7 +7,7 @@ Folder này gồm **web (Next.js)** và **`server/` (NestJS)**.
 | Luồng | Nơi lưu | Ghi chú |
 | :--- | :--- | :--- |
 | Đăng ký / đăng nhập thường | `simap_test/server` → schema **`server_simap`** | Không dùng Keycloak DB, không dùng `server_a`/`server_b` |
-| SSO Keycloak | Realm `dasso`, client `simap-test` | Data dùng chung với app khác |
+| SSO Keycloak | Realm `dasso`, client `simap` | Data dùng chung với app khác |
 
 ## Chạy local
 
@@ -32,7 +32,7 @@ serverUrl:
 
 ## Keycloak (chỉ SSO)
 
-Public client `simap-test`, redirect `http://localhost:3010/*` và `http://localhost:3011/*`.
+Public client `simap`, redirect `http://localhost:3010/*` và `http://localhost:3011/*`.
 
 ```bash
 powershell -File .\scripts\create-keycloak-client.ps1

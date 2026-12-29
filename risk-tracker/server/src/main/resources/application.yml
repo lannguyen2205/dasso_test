@@ -45,6 +45,6 @@ app:
     admin:
       url: ${KEYCLOAK_ADMIN_URL:http://localhost:8080}
       realm: ${KEYCLOAK_REALM:dasso}
-      client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:dasso-admin-api}
+      client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:risk-tracker-backend}
       client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:}
       set-password-link-lifespan: 12h

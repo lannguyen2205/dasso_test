@@ -52,8 +52,8 @@ trước, tạo client bằng tay trong Admin Console theo đúng các giá tr�
 
 Nút **Tích hợp đăng nhập Keycloak SSO** cần thêm:
 
-- Service account của client `dasso-admin-api` có role `manage-users` và `view-users` của client
-  `realm-management` (Clients → `dasso-admin-api` → Service accounts roles).
+- Service account của client `risk-tracker-backend` có role `manage-users` và `view-users` của client
+  `realm-management` (Clients → `risk-tracker-backend` → Service accounts roles).
 - Realm đã cấu hình SMTP để Keycloak gửi mail đặt mật khẩu.
 
 ## Kịch bản test
@@ -126,7 +126,7 @@ Backend (giá trị mặc định dùng cho chạy local, xem
 | `KEYCLOAK_JWK_SET_URI` | `<issuer>/protocol/openid-connect/certs` | Nơi server tải public key của realm |
 | `KEYCLOAK_CLIENT_ID` | `risk-tracker` | Giá trị `azp` được chấp nhận |
 | `KEYCLOAK_ADMIN_URL` | `http://localhost:8080` | Keycloak cho Admin API |
-| `KEYCLOAK_ADMIN_CLIENT_ID`, `KEYCLOAK_ADMIN_CLIENT_SECRET` | `dasso-admin-api`, rỗng | Service account gọi Admin API |
+| `KEYCLOAK_ADMIN_CLIENT_ID`, `KEYCLOAK_ADMIN_CLIENT_SECRET` | `risk-tracker-backend`, rỗng | Client riêng của backend (service account) gọi Admin API |
 | `MOCK_OTP_IN_RESPONSE` | `true` | Trả OTP trong response và ghi ra log |
 | `SEED_TEST_USER` | `true` | Tạo tài khoản `testuser@example.com` khi khởi động |
 
